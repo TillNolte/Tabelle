@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <div style="display:flex; flex-direction:column; align-items:center; margin-top:32px; gap:24px;">
+    <div style="text-align:center;">
+      <h2>{{ ui_texts.home.welcome_heading }}</h2>
+      <div>{{ ui_texts.home.welcome_intro }}</div>
+    </div>
+    <div class="home-buttons">
+      <a class="btn primary big" href="{{ url_for('view_certs') }}">{{ ui_texts.home.buttons.certs }}</a>
+      <a class="btn primary big" href="{{ url_for('view_groups') }}">{{ ui_texts.home.buttons.groups }}</a>
+      <a class="btn primary big" href="{{ url_for('view_users') }}">{{ ui_texts.home.buttons.users }}</a>
+      {% if is_admin %}
+        <a class="btn primary big" href="{{ url_for('view_logs') }}">{{ ui_texts.home.buttons.logs }}</a>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:420px;margin:40px auto;padding:24px;border:1px solid #333;border-radius:8px;background:#050505;">
+  <h2 style="margin-top:0;">{{ ui_texts.login.heading }}</h2>
+  <form method="post" action="{{ url_for('perform_login') }}" style="display:flex;flex-direction:column;gap:12px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next or url_for('index') }}">
+    <label for="username">{{ ui_texts.login.username }}</label>
+    <input id="username" name="username" type="text" autocomplete="username" required>
+    <label for="password">{{ ui_texts.login.password }}</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">{{ ui_texts.login.submit }}</button>
+  </form>
+</div>
+{% endblock %}

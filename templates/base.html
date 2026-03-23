@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="{{ ui_lang or 'de' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or '' }}</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        margin: 20px;
+        background: #000;
+        color: #fff;
+      }
+      a { color: #8ab4ff; }
+      header { margin-bottom: 20px; }
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .skip-link {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        padding: 8px 14px;
+        background: #fff;
+        color: #000;
+        z-index: 1000;
+        transform: translateY(-200%);
+      }
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+      header .user-session {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      nav.global-nav {
+        margin-top: 20px;
+        border-top: 1px solid #333;
+        border-bottom: 1px solid #333;
+        padding: 8px 0;
+      }
+      nav.global-nav ul {
+        display: flex;
+        gap: 16px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-wrap: wrap;
+      }
+      nav.global-nav .nav-link {
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        color: #fff;
+        display: inline-block;
+      }
+      nav.global-nav .nav-link.active {
+        border-color: #4a81d1;
+        background: #12314f;
+      }
+      nav.global-nav .nav-link.disabled {
+        color: #777;
+        cursor: not-allowed;
+      }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+      th, td { border: 1px solid #444; padding: 8px; text-align: left; }
+      th { background: #111; color: #fff; }
+      .row { display: flex; gap: 24px; }
+      .col { flex: 1; min-width: 320px; }
+      .certs-col { order: 1; }
+      .form-col { order: 2; }
+      .flash { padding: 8px 12px; border-radius: 4px; margin: 8px 0; }
+      .flash.success { background: #123b1e; border: 1px solid #1f7a2b; color: #d6ffd6; }
+      .flash.error { background: #3b1212; border: 1px solid #7a1f1f; color: #ffd6d6; }
+      .btn {
+        display: inline-block;
+        padding: 6px 12px;
+        margin: 2px;
+        border: 1px solid #666;
+        background: #222;
+        cursor: pointer;
+        border-radius: 4px;
+        text-decoration: none;
+        color: #fff;
+      }
+      .btn.danger { background: #3b1212; border-color: #a44; color: #ffd6d6; }
+      .btn.primary { background: #12314f; border-color: #3a78c2; color: #d6e9ff; }
+      .btn.big { font-size: 18px; padding: 12px 18px; }
+      input[type="text"], input[type="password"], textarea {
+        width: 100%;
+        padding: 6px;
+        border: 1px solid #555;
+        border-radius: 4px;
+        background: #111;
+        color: #fff;
+        box-sizing: border-box;
+      }
+      input::placeholder { color: #aaa; }
+      label { display: block; font-weight: 600; margin-top: 8px; }
+      form.inline { display: inline; }
+      .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .table-scroll table {
+        min-width: 640px;
+      }
+      .table-scroll thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      .home-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 8px; flex-wrap: wrap; }
+      .table-filter-actions { display: flex; gap: 8px; align-items: center; }
+      .export-actions { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+      .toolbar-spacer { flex: 1 1 auto; }
+      .import-form { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+      .import-form input[type="file"] { max-width: 260px; }
+      .health-status { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 14px; margin-top: 12px; }
+      .health-status .ok { color: #8fda8f; }
+      .health-status .warn { color: #f5c165; }
+      .health-status .error { color: #ff8a8a; }
+      .health-refresh { margin-top: 8px; }
+      .health-refresh .btn { padding: 4px 10px; font-size: 13px; }
+      .filter-popover {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+      }
+      .filter-popover > summary {
+        cursor: pointer;
+        font-weight: 600;
+        list-style: none;
+      }
+      .filter-popover > summary::-webkit-details-marker {
+        display: none;
+      }
+      .filter-popover > summary::after {
+        content: " \25BC";
+        font-size: 12px;
+      }
+      .filter-popover[open] > summary::after {
+        content: " \25B2";
+      }
+      .filter-content {
+        margin-top: 8px;
+        padding: 8px;
+        background: #111;
+        border: 1px solid #333;
+        border-radius: 6px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+        min-width: 200px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .filter-content input {
+        width: 100%;
+        padding: 4px 6px;
+        border: 1px solid #555;
+        border-radius: 4px;
+        background: #000;
+        color: #fff;
+        box-sizing: border-box;
+      }
+      .filter-content.check-filters {
+        align-items: flex-start;
+      }
+      .filter-content.check-filters label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 400;
+      }
+      code {
+        background: #111;
+        color: #e6f3ff;
+        padding: 1px 4px;
+        border-radius: 3px;
+        border: 1px solid #333;
+      }
+      main {
+        display: block;
+        margin-top: 12px;
+      }
+      .flash-region {
+        margin: 12px 0;
+      }
+      .flash-region:empty {
+        display: none;
+      }
+      .form-hint {
+        font-size: 13px;
+        color: #bbb;
+        margin: 4px 0 0;
+      }
+      .pagination-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .pagination-controls .btn[disabled] {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .per-page-select {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{{ ui_texts.skip_link }}</a>
+    <header>
+      <div class="header-top">
+        <h1>{{ title or '' }}</h1>
+        <div class="user-session">
+        {% if current_user %}
+          <span>{{ ui_texts.header.signed_in_as }} <strong>{{ current_user }}</strong></span>
+          {% if is_admin %}
+            <span class="btn" style="background:#123b1f; border-color:#1c7a34; cursor:default;">{{ ui_texts.header.admin_badge }}</span>
+          {% else %}
+            <span class="btn" style="background:#3b2a12; border-color:#a97816; cursor:default;">{{ ui_texts.header.readonly_badge }}</span>
+          {% endif %}
+          <form method="post" action="{{ url_for('logout') }}" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn" type="submit">{{ ui_texts.buttons.logout }}</button>
+          </form>
+        {% else %}
+          <a class="btn primary" href="{{ url_for('login') }}">{{ ui_texts.buttons.login }}</a>
+        {% endif %}
+        </div>
+      </div>
+      {% if health_status %}
+        <div class="health-status">
+          <span class="{{ 'ok' if health_status.ldaps_reachable else 'error' }}">{{ ui_texts.health.ldaps }}: {{ ui_texts.status.ok if health_status.ldaps_reachable else ui_texts.status.failed }}</span>
+          <span class="{{ 'ok' if health_status.bind_ok else 'error' }}">{{ ui_texts.health.bind }}: {{ ui_texts.status.ok if health_status.bind_ok else ui_texts.status.failed }}</span>
+          <span class="{{ 'warn' if health_status.cert_expiry else 'error' }}">
+            {{ ui_texts.health.cert_expiry }}: {{ health_status.cert_expiry or ui_texts.status.unavailable }}
+          </span>
+          {% if health_status.errors %}
+            <span class="error">
+              {{ ui_texts.health.issues }}:
+              {{ health_status.errors | join('; ') }}
+            </span>
+          {% endif %}
+        </div>
+        {% if is_admin %}
+          <form class="health-refresh" method="post" action="{{ url_for('refresh_health') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn" type="submit">{{ ui_texts.buttons.refresh_health }}</button>
+          </form>
+        {% endif %}
+      {% endif %}
+      <nav class="global-nav" aria-label="{{ ui_texts.nav_label }}">
+        <ul>
+          {% for link in global_nav_links %}
+            <li>
+              {% if link.url %}
+                <a href="{{ link.url }}" class="nav-link{% if link.aria_current %} active{% endif %}" {% if link.aria_current %}aria-current="{{ link.aria_current }}"{% endif %}>{{ link.label }}</a>
+              {% else %}
+                <span class="nav-link disabled" aria-disabled="true" role="link" tabindex="-1">{{ link.label }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="flash-region" aria-live="assertive" aria-atomic="true" aria-label="{{ ui_texts.flash_region_label }}">
+        {%- with messages = get_flashed_messages(with_categories=true) -%}
+          {%- if messages -%}
+            {%- for category, message in messages -%}
+              <div class="flash {{ category }}" role="alert">{{ message }}</div>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endwith -%}
+      </div>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+  </html>

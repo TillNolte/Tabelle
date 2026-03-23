@@ -1,0 +1,184 @@
+[
+  {
+    "Name": "Benutzer.1",
+    "DN": "CN=Benutzer 1,CN=Users,DC=nolte,DC=tld",
+    "Enabled": true,
+    "Description": "1",
+    "LastLogon": null,
+    "Email": "",
+    "Groups": [
+      "Gäste"
+    ],
+    "GroupDNs": [
+      "CN=Gäste,CN=Builtin,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "q.007",
+    "DN": "CN=Q 007,CN=Users,DC=nolte,DC=tld",
+    "Enabled": true,
+    "Description": "A",
+    "LastLogon": null,
+    "Email": "James.Bond@000.all",
+    "Groups": [
+      "IT"
+    ],
+    "GroupDNs": [
+      "CN=IT,OU=IT,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "erster platz",
+    "DN": "CN=Erster Platz,OU=IT,DC=nolte,DC=tld",
+    "Enabled": true,
+    "Description": "Er ist immer als erster am Platz.",
+    "LastLogon": null,
+    "Email": "",
+    "Groups": [
+      "IT"
+    ],
+    "GroupDNs": [
+      "CN=IT,OU=IT,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "conan edogawa",
+    "DN": "CN=Conan Edogawa,OU=Chef Etage,DC=nolte,DC=tld",
+    "Enabled": false,
+    "Description": "B",
+    "LastLogon": null,
+    "Email": "",
+    "Groups": [],
+    "GroupDNs": []
+  },
+  {
+    "Name": "schlafmori",
+    "DN": "CN=Schlafender Mori,OU=Chef Etage,DC=nolte,DC=tld",
+    "Enabled": false,
+    "Description": "",
+    "LastLogon": null,
+    "Email": "",
+    "Groups": [],
+    "GroupDNs": []
+  },
+  {
+    "Name": "rudolf reiner",
+    "DN": "CN=Rudolf Reiner,OU=Chef Etage,DC=nolte,DC=tld",
+    "Enabled": true,
+    "Description": "",
+    "LastLogon": null,
+    "Email": "",
+    "Groups": [
+      "Besitzer des Unternehmens"
+    ],
+    "GroupDNs": [
+      "CN=Besitzer des Unternehmens,OU=Chef Etage,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "finn.finder",
+    "DN": "CN=Finn Finder,OU=IT,DC=nolte,DC=tld",
+    "Enabled": true,
+    "Description": "",
+    "LastLogon": null,
+    "Email": "findedenfinn@suchemich.com",
+    "Groups": [
+      "IT"
+    ],
+    "GroupDNs": [
+      "CN=IT,OU=IT,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "hans.feuer",
+    "DN": "CN=Hans Feuer,OU=Buchhaltung,DC=nolte,DC=tld",
+    "Enabled": false,
+    "Description": "",
+    "LastLogon": null,
+    "Email": "hans.feuer@aol.com",
+    "Groups": [
+      "Buchhaltung"
+    ],
+    "GroupDNs": [
+      "CN=Buchhaltung,OU=Buchhaltung,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "hanna.hof",
+    "DN": "CN=Hanna Hof,OU=Buchhaltung,DC=nolte,DC=tld",
+    "Enabled": true,
+    "Description": "",
+    "LastLogon": null,
+    "Email": "hanna.hof1@pferdehof.de",
+    "Groups": [
+      "Buchhaltung"
+    ],
+    "GroupDNs": [
+      "CN=Buchhaltung,OU=Buchhaltung,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "max.mustermann",
+    "DN": "CN=Max Mustermann,OU=Buchhaltung,DC=nolte,DC=tld",
+    "Enabled": true,
+    "Description": "",
+    "LastLogon": null,
+    "Email": "max.mustermann@gmail.com",
+    "Groups": [
+      "Buchhaltung"
+    ],
+    "GroupDNs": [
+      "CN=Buchhaltung,OU=Buchhaltung,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "krbtgt",
+    "DN": "CN=krbtgt,CN=Users,DC=nolte,DC=tld",
+    "Enabled": false,
+    "Description": "Dienstkonto des Schlüsselverteilungscenters",
+    "LastLogon": null,
+    "Email": "",
+    "Groups": [
+      "Abgelehnte RODC-Kennwortreplikationsgruppe"
+    ],
+    "GroupDNs": [
+      "CN=Abgelehnte RODC-Kennwortreplikationsgruppe,CN=Users,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "Gast",
+    "DN": "CN=Gast,CN=Users,DC=nolte,DC=tld",
+    "Enabled": false,
+    "Description": "Vordefiniertes Konto für Gastzugriff auf den Computer bzw. die Domäne",
+    "LastLogon": null,
+    "Email": "",
+    "Groups": [
+      "Gäste"
+    ],
+    "GroupDNs": [
+      "CN=Gäste,CN=Builtin,DC=nolte,DC=tld"
+    ]
+  },
+  {
+    "Name": "Administrator",
+    "DN": "CN=Administrator,CN=Users,DC=nolte,DC=tld",
+    "Enabled": true,
+    "Description": "Vordefiniertes Konto für die Verwaltung des Computers bzw. der Domäne",
+    "LastLogon": null,
+    "Email": "",
+    "Groups": [
+      "Richtlinien-Ersteller-Besitzer",
+      "Domänen-Admins",
+      "Organisations-Admins",
+      "Schema-Admins",
+      "Administratoren"
+    ],
+    "GroupDNs": [
+      "CN=Richtlinien-Ersteller-Besitzer,CN=Users,DC=nolte,DC=tld",
+      "CN=Domänen-Admins,CN=Users,DC=nolte,DC=tld",
+      "CN=Organisations-Admins,CN=Users,DC=nolte,DC=tld",
+      "CN=Schema-Admins,CN=Users,DC=nolte,DC=tld",
+      "CN=Administratoren,CN=Builtin,DC=nolte,DC=tld"
+    ]
+  }
+]

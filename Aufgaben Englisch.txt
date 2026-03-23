@@ -1,0 +1,73 @@
+# AD Python App Specifications
+
+Art: Mr. Pike
+Date of the lesson: September 23, 2025
+Course: Mr. Hecht
+Status: Paused
+
+---
+
+### Tasks < 16.09.2025
+
+Week 1
+
+- [x ] Excel offer for servers including Windows license, CALs, hard drives & UPS
+- [x ] Backup strategy for servers
+
+Week 2
+
+- [x ] Set up Windows Server VM as a domain controller (host- only )
+- [x ] Create at least 3 AD users (1 disabled)
+- [x ] Create 2 AD groups
+- [x ] Script : Read all domain users and groups and output to a file
+
+Week 3
+
+- [x ] Script : Display the results (users / groups) in an HTML table
+- [x ] Script : Extending the tables with functions
+- Create / Edit / Delete
+- Filter and search options: Name, email address, active, inactive
+
+### Task: IAmAdmin Dashboard
+
+A web application that supports you in your daily work as an IT specialist in system integration and saves you time. The application is called " IAmAdmin ", can be used within a modern browser and offers secure access to functions for managing the Windows domain.
+
+Preliminary work
+
+- [x ] Running domain controller
+- [x ] Visual Studio Code
+- [x ] Python 3
+- [x ] Functional Script for reading and exporting users & groups
+- [x ] Connection data is stored in a ".env " file
+- [x ] GitHub account
+- Set up a private repository, place the script there, and integrate it into Visual Studio Code.
+- " .env " should **NOT** be in the repository , only a dummy file , e.g., " dev -.env "
+
+Basic functions
+
+- [x ] Web application (backend + frontend) -> Python / Flask
+- [x ] Secure connection to the domain controller
+- What types of certificates are available on the domain controller to secure communication?
+- Setting up a certificate on the domain controller
+- [x ] Show certificate information
+- Issuer
+- SANs
+- Process
+- Fingerprints
+- [x ] Authentication in the script using LDAP
+- [x ] Output all domain users to table
+- [x ] Output all domain groups to table
+- [x ] Filter and search options in tables
+- [x ] Create / Edit / Delete users
+- All data
+- Group affiliation
+- [x ] Create / Edit / Delete domain groups
+- All data
+- User affiliation
+- [ ] Export of domain users & domain groups to file: Excel, JSON
+- Visible columns from the table are taken into account
+- [ ] Import from JSON / Excel file
+- [ ] Function check when the server starts (backend)
+- Is LDAPS reachable?
+- Bind ok?
+- Certificate expiry date?

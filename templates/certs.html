@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="toolbar">
+  <div class="toolbar-spacer"></div>
+  <a class="btn" href="{{ url_for('index') }}">{{ ui_texts.buttons.back }}</a>
+</div>
+
+{% set cert_title = ui_texts.certs.titles.get(certs_title_key, ui_texts.certs.titles.server_ssl) %}
+<h2>{{ cert_title }}</h2>
+<div class="table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>{{ ui_texts.certs.table.subject }}</th>
+        <th>{{ ui_texts.certs.table.issuer }}</th>
+        <th>{{ ui_texts.certs.table.sans }}</th>
+        <th>{{ ui_texts.certs.table.expires }}</th>
+        <th>{{ ui_texts.certs.table.fingerprints }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if certs and certs|length > 0 %}
+        {% for c in certs %}
+          <tr>
+            <td>{{ c.Subject }}</td>
+            <td>{{ c.Issuer }}</td>
+            <td>
+              {% if c.SANs %}
+                <ul style="margin:0; padding-left:18px;">
+                  {% for san in c.SANs %}
+                    <li>{{ san }}</li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span>{{ ui_texts.certs.table.none }}</span>
+              {% endif %}
+            </td>
+            <td>{{ c.NotAfter }}</td>
+            <td>
+              <div>{{ ui_texts.certs.table.sha256 }}: <code>{{ c.FingerprintSHA256 }}</code></div>
+              <div>{{ ui_texts.certs.table.sha1 }}: <code>{{ c.FingerprintSHA1 }}</code></div>
+            </td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="5">{{ ui_texts.certs.table.no_data }}</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
+

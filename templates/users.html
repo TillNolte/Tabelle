@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="toolbar">
+  <div class="toolbar-spacer"></div>
+  {% if is_admin %}
+    <details>
+      <summary class="btn primary">{{ ui_texts.users.create_summary }}</summary>
+      <form method="post" action="{{ url_for('add_user') }}" style="padding:8px; border:1px dashed #444; margin-top:8px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <p class="form-hint">{{ ui_texts.users.create_intro }}</p>
+        <label for="name">{{ ui_texts.users.fields.name }}</label>
+        <input id="name" name="name" type="text" required placeholder="{{ ui_texts.users.placeholders.create_name }}" aria-describedby="user-create-name-hint" />
+        <p class="form-hint" id="user-create-name-hint">{{ ui_texts.users.help.name }}</p>
+
+        <label for="password">{{ ui_texts.users.fields.password }}</label>
+        <input id="password" name="password" type="password" required placeholder="{{ ui_texts.users.placeholders.create_password }}" aria-describedby="user-create-password-hint" />
+        <p class="form-hint" id="user-create-password-hint">{{ ui_texts.users.help.password }}</p>
+
+        <label for="description">{{ ui_texts.users.fields.description }}</label>
+        <input id="description" name="description" type="text" placeholder="{{ ui_texts.users.placeholders.create_description }}" aria-describedby="user-create-description-hint" />
+        <p class="form-hint" id="user-create-description-hint">{{ ui_texts.users.help.description }}</p>
+
+        <label style="display:flex; gap:8px; align-items:center; margin-top:8px;" for="user-create-enabled">
+          <input id="user-create-enabled" name="enabled" type="checkbox" checked />
+          <span>{{ ui_texts.users.fields.enabled }}</span>
+        </label>
+        <p class="form-hint">{{ ui_texts.users.help.enabled }}</p>
+
+        <div style="margin-top:10px;">
+          <button class="btn primary" type="submit">{{ ui_texts.buttons.create }}</button>
+        </div>
+      </form>
+    </details>
+  {% endif %}
+  <a class="btn" href="{{ url_for('index') }}">{{ ui_texts.buttons.back }}</a>
+</div>
+
+<h2>{{ ui_texts.users.heading }}</h2>
+<div class="export-actions">
+  <a class="btn primary" href="{{ url_for('export_users', fmt='excel') }}">{{ ui_texts.common.download_excel }}</a>
+  <a class="btn" href="{{ url_for('export_users', fmt='json') }}">{{ ui_texts.common.download_json }}</a>
+</div>
+{% if is_admin %}
+  <form class="import-form" method="post" action="{{ url_for('import_users') }}" enctype="multipart/form-data">
+    <label>{{ ui_texts.common.import_label }}</label>
+    <p class="form-hint">{{ ui_texts.users.help.import }}</p>
+    <input type="file" name="file" accept=".json,.xlsx,.xlsm,.xls" required />
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn primary" type="submit">{{ ui_texts.buttons.upload }}</button>
+  </form>
+{% endif %}
+<form id="user-filter-form" method="get" action="{{ url_for('view_users') }}"></form>
+<div class="table-filter-actions">
+  <button class="btn primary" type="submit" form="user-filter-form" name="page" value="1">{{ ui_texts.buttons.apply_filters }}</button>
+  <a class="btn" href="{{ url_for('view_users') }}">{{ ui_texts.buttons.clear_filters }}</a>
+  <label class="per-page-select">
+    {{ ui_texts.pagination.per_page_label }}
+    <select form="user-filter-form" name="per_page">
+      {% for size in table_page_sizes %}
+        <option value="{{ size }}" {% if users_pagination.per_page == size %}selected{% endif %}>{{ size }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</div>
+<div class="table-scroll">
+<table>
+  <caption>{{ ui_texts.users.table_caption }}</caption>
+  <thead>
+    <tr>
+      <th>
+        <details class="filter-popover" {% if filter_name %}open{% endif %}>
+          <summary>{{ ui_texts.users.filters.name }}</summary>
+          <div class="filter-content">
+            <input form="user-filter-form" name="name" type="text" value="{{ filter_name or '' }}" placeholder="{{ ui_texts.users.placeholders.filter_name }}" />
+          </div>
+        </details>
+      </th>
+      <th>
+        <details class="filter-popover" {% if filter_email %}open{% endif %}>
+          <summary>{{ ui_texts.users.filters.email }}</summary>
+          <div class="filter-content">
+            <input form="user-filter-form" name="email" type="text" value="{{ filter_email or '' }}" placeholder="{{ ui_texts.users.placeholders.filter_email }}" />
+          </div>
+        </details>
+      </th>
+      <th>
+        <details class="filter-popover" {% if filter_active or filter_inactive %}open{% endif %}>
+          <summary>{{ ui_texts.users.filters.status }}</summary>
+          <div class="filter-content check-filters">
+            <label><input form="user-filter-form" name="active" type="checkbox" {% if filter_active %}checked{% endif %} /> {{ ui_texts.users.filters.active }}</label>
+            <label><input form="user-filter-form" name="inactive" type="checkbox" {% if filter_inactive %}checked{% endif %} /> {{ ui_texts.users.filters.inactive }}</label>
+          </div>
+        </details>
+      </th>
+      <th>
+        <details class="filter-popover" {% if filter_description %}open{% endif %}>
+          <summary>{{ ui_texts.users.filters.description }}</summary>
+          <div class="filter-content">
+            <input form="user-filter-form" name="description" type="text" value="{{ filter_description or '' }}" placeholder="{{ ui_texts.users.placeholders.filter_description }}" />
+          </div>
+        </details>
+      </th>
+      <th>
+        <details class="filter-popover" {% if filter_last_logon %}open{% endif %}>
+          <summary>{{ ui_texts.users.filters.last_logon }}</summary>
+          <div class="filter-content">
+            <input form="user-filter-form" name="last_logon" type="text" value="{{ filter_last_logon or '' }}" placeholder="{{ ui_texts.users.placeholders.filter_last_logon }}" />
+          </div>
+        </details>
+      </th>
+      <th>
+        <details class="filter-popover" {% if filter_group %}open{% endif %}>
+          <summary>{{ ui_texts.users.filters.groups }}</summary>
+          <div class="filter-content">
+            <input form="user-filter-form" name="group" type="text" value="{{ filter_group or '' }}" placeholder="{{ ui_texts.users.placeholders.filter_group }}" />
+          </div>
+        </details>
+      </th>
+      {% if is_admin %}
+        <th>{{ ui_texts.users.fields.actions }}</th>
+      {% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% if users and users|length > 0 %}
+      {% for u in users %}
+        {% set update_form_id = 'update-user-' ~ loop.index0 %}
+        <tr>
+          <td>
+            {% if is_admin %}
+              <input form="{{ update_form_id }}" name="new_name" type="text" value="{{ u.Name }}" required />
+              <input form="{{ update_form_id }}" type="hidden" name="user_dn" value="{{ u.DN }}">
+            {% else %}
+              {{ u.Name }}
+            {% endif %}
+          </td>
+          <td>
+            {% if is_admin %}
+              <input form="{{ update_form_id }}" name="email" type="text" value="{{ u.Email }}" />
+            {% else %}
+              {{ u.Email or '' }}
+            {% endif %}
+          </td>
+          <td>
+            {% if is_admin %}
+              <label style="display:flex; align-items:center; gap:6px;">
+                <input form="{{ update_form_id }}" name="enabled" type="checkbox" {% if u.Enabled %}checked{% endif %} />
+                <span>{{ ui_texts.status.enabled if u.Enabled else ui_texts.status.disabled }}</span>
+              </label>
+            {% else %}
+              {{ ui_texts.status.enabled if u.Enabled else ui_texts.status.disabled }}
+            {% endif %}
+          </td>
+          <td>
+            {% if is_admin %}
+              <input form="{{ update_form_id }}" name="description" type="text" value="{{ u.Description }}" />
+            {% else %}
+              {{ u.Description or '' }}
+            {% endif %}
+          </td>
+          <td>{{ u.LastLogon or '' }}</td>
+          <td>
+            {% if is_admin %}
+              <textarea form="{{ update_form_id }}" name="group_members" rows="2" style="width:100%; resize:vertical;" placeholder="{{ ui_texts.users.placeholders.groups }}">{{ u.Groups | join(', ') }}</textarea>
+              <input form="{{ update_form_id }}" type="hidden" name="group_members_original" value="{{ u.Groups | join(', ') | e }}">
+            {% else %}
+              {{ u.Groups | join(', ') }}
+            {% endif %}
+          </td>
+          {% if is_admin %}
+            <td>
+              <input form="{{ update_form_id }}" name="password" type="password" placeholder="{{ ui_texts.users.placeholders.new_password }}" />
+              <div style="margin-top:6px;">
+                <button form="{{ update_form_id }}" class="btn primary" type="submit">{{ ui_texts.users.actions.save }}</button>
+              </div>
+              <form id="{{ update_form_id }}" method="post" action="{{ url_for('update_user', name=u.Name) }}" style="display:none;"></form>
+              <input type="hidden" form="{{ update_form_id }}" name="csrf_token" value="{{ csrf_token() }}">
+              <form class="inline" method="post" action="{{ url_for('delete_user', name=u.Name) }}" onsubmit="return confirm('{{ ui_texts.users.actions.confirm_delete | replace('{name}', u.Name) }}');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn danger" type="submit">{{ ui_texts.users.actions.delete }}</button>
+              </form>
+            </td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    {% else %}
+      <tr><td colspan="{{ 7 if is_admin else 6 }}">{{ ui_texts.users.no_data }}</td></tr>
+    {% endif %}
+  </tbody>
+</table>
+</div>
+<div class="pagination-controls">
+  <div>
+    <button class="btn" type="submit" form="user-filter-form" name="page" value="{{ users_pagination.previous_page if users_pagination.has_previous else '' }}" {% if not users_pagination.has_previous %}disabled{% endif %}>{{ ui_texts.pagination.previous }}</button>
+    <button class="btn" type="submit" form="user-filter-form" name="page" value="{{ users_pagination.next_page if users_pagination.has_next else '' }}" {% if not users_pagination.has_next %}disabled{% endif %}>{{ ui_texts.pagination.next }}</button>
+  </div>
+</div>
+{% endblock %}

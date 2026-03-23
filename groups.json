@@ -1,0 +1,77 @@
+[
+  {
+    "Name": "Abgelehnte RODC-Kennwortreplikationsgruppe",
+    "Description": "Mitglieder dieser Gruppe können Kennwörter nicht auf schreibgeschützte Domänencontroller replizieren",
+    "Users": [
+      "krbtgt"
+    ]
+  },
+  {
+    "Name": "Administratoren",
+    "Description": "Administratoren haben uneingeschränkten Vollzugriff auf den Computer bzw. die Domäne.",
+    "Users": [
+      "Administrator"
+    ]
+  },
+  {
+    "Name": "Besitzer des Unternehmens",
+    "Description": "",
+    "Users": [
+      "Rudolf Reiner"
+    ]
+  },
+  {
+    "Name": "Buchhaltung",
+    "Description": "",
+    "Users": [
+      "Hanna Hof",
+      "Hans Feuer",
+      "Max Mustermann"
+    ]
+  },
+  {
+    "Name": "Domänen-Admins",
+    "Description": "Administratoren der Domäne",
+    "Users": [
+      "Administrator"
+    ]
+  },
+  {
+    "Name": "Gäste",
+    "Description": "Gäste besitzen standardmäßig die selben Zugriffsrechte wie Mitglieder der Benutzergruppe. Das Gastkonto ist jedoch zusätzlich eingeschränkt.",
+    "Users": [
+      "Benutzer 1",
+      "Gast"
+    ]
+  },
+  {
+    "Name": "IT",
+    "Description": "",
+    "Users": [
+      "Erster Platz",
+      "Finn Finder",
+      "Q 007"
+    ]
+  },
+  {
+    "Name": "Organisations-Admins",
+    "Description": "Angegebene Administratoren der Organisation",
+    "Users": [
+      "Administrator"
+    ]
+  },
+  {
+    "Name": "Richtlinien-Ersteller-Besitzer",
+    "Description": "Mitglieder dieser Gruppe können Gruppenrichtlinien für die Domäne ändern.",
+    "Users": [
+      "Administrator"
+    ]
+  },
+  {
+    "Name": "Schema-Admins",
+    "Description": "Designierte Administratoren des Schemas",
+    "Users": [
+      "Administrator"
+    ]
+  }
+]

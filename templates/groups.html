@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="toolbar">
+  <div class="toolbar-spacer"></div>
+  {% if is_admin %}
+    <details>
+      <summary class="btn primary">{{ ui_texts.groups.create_summary }}</summary>
+      <form method="post" action="{{ url_for('add_group') }}" style="padding:8px; border:1px dashed #444; margin-top:8px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <p class="form-hint">{{ ui_texts.groups.create_intro }}</p>
+        <label for="gname">{{ ui_texts.groups.fields.name }}</label>
+        <input id="gname" name="name" type="text" required placeholder="{{ ui_texts.groups.placeholders.name }}" aria-describedby="group-create-name-hint" />
+        <p class="form-hint" id="group-create-name-hint">{{ ui_texts.groups.help.name }}</p>
+        <label for="gdesc">{{ ui_texts.groups.fields.description }}</label>
+        <input id="gdesc" name="description" type="text" placeholder="{{ ui_texts.groups.placeholders.description }}" aria-describedby="group-create-description-hint" />
+        <p class="form-hint" id="group-create-description-hint">{{ ui_texts.groups.help.description }}</p>
+        <div style="margin-top:10px;">
+          <button class="btn primary" type="submit">{{ ui_texts.buttons.create }}</button>
+        </div>
+      </form>
+    </details>
+  {% endif %}
+  <a class="btn" href="{{ url_for('index') }}">{{ ui_texts.buttons.back }}</a>
+</div>
+
+<h2 style="margin-top:20px;">{{ ui_texts.groups.heading }}</h2>
+<div class="export-actions">
+  <a class="btn primary" href="{{ url_for('export_groups', fmt='excel') }}">{{ ui_texts.common.download_excel }}</a>
+  <a class="btn" href="{{ url_for('export_groups', fmt='json') }}">{{ ui_texts.common.download_json }}</a>
+</div>
+{% if is_admin %}
+  <form class="import-form" method="post" action="{{ url_for('import_groups') }}" enctype="multipart/form-data">
+    <label>{{ ui_texts.common.import_label }}</label>
+    <p class="form-hint">{{ ui_texts.groups.help.import }}</p>
+    <input type="file" name="file" accept=".json,.xlsx,.xlsm,.xls" required />
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn primary" type="submit">{{ ui_texts.buttons.upload }}</button>
+  </form>
+{% endif %}
+<form id="group-filter-form" method="get" action="{{ url_for('view_groups') }}"></form>
+<div class="table-filter-actions">
+  <button class="btn primary" type="submit" form="group-filter-form" name="page" value="1">{{ ui_texts.buttons.apply_filters }}</button>
+  <a class="btn" href="{{ url_for('view_groups') }}">{{ ui_texts.buttons.clear_filters }}</a>
+  <label class="per-page-select">
+    {{ ui_texts.pagination.per_page_label }}
+    <select form="group-filter-form" name="per_page">
+      {% for size in table_page_sizes %}
+        <option value="{{ size }}" {% if groups_pagination.per_page == size %}selected{% endif %}>{{ size }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</div>
+<div class="table-scroll">
+<table>
+  <caption>{{ ui_texts.groups.table_caption }}</caption>
+  <thead>
+    <tr>
+      <th>
+        <details class="filter-popover" {% if filter_group_name %}open{% endif %}>
+          <summary>{{ ui_texts.groups.filters.group }}</summary>
+          <div class="filter-content">
+            <input form="group-filter-form" name="group_name" type="text" value="{{ filter_group_name or '' }}" placeholder="{{ ui_texts.groups.placeholders.filter_group }}" />
+          </div>
+        </details>
+      </th>
+      <th>
+        <details class="filter-popover" {% if filter_group_member %}open{% endif %}>
+          <summary>{{ ui_texts.groups.filters.users }}</summary>
+          <div class="filter-content">
+            <input form="group-filter-form" name="member" type="text" value="{{ filter_group_member or '' }}" placeholder="{{ ui_texts.groups.placeholders.filter_member }}" />
+          </div>
+        </details>
+      </th>
+      <th>
+        <details class="filter-popover" {% if filter_group_count %}open{% endif %}>
+          <summary>{{ ui_texts.groups.filters.count }}</summary>
+          <div class="filter-content">
+            <input form="group-filter-form" name="count" type="text" value="{{ filter_group_count or '' }}" placeholder="{{ ui_texts.groups.placeholders.filter_count }}" />
+          </div>
+        </details>
+      </th>
+      {% if is_admin %}
+        <th>{{ ui_texts.groups.fields.actions }}</th>
+      {% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% if groups and groups|length > 0 %}
+      {% for g in groups %}
+        <tr>
+          <td>{{ g.Name }}</td>
+          <td>{% if g.Users %}{{ g.Users | join(', ') }}{% else %}{% endif %}</td>
+          <td>{{ g.Users | length if g.Users else 0 }}</td>
+          {% if is_admin %}
+            <td>
+              <details style="display:inline-block;">
+                <summary class="btn">{{ ui_texts.groups.edit_summary }}</summary>
+                <div style="padding:8px; border:1px dashed #444; margin-top:6px;">
+                  <form method="post" action="{{ url_for('update_group', name=g.Name) }}" style="margin-bottom:8px;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label>{{ ui_texts.groups.fields.update_description }}</label>
+                    <input name="description" type="text" placeholder="{{ ui_texts.groups.placeholders.description }}" aria-describedby="group-desc-hint-{{ loop.index0 }}" />
+                    <p class="form-hint" id="group-desc-hint-{{ loop.index0 }}">{{ ui_texts.groups.help.description }}</p>
+                    <div style="margin-top:8px;">
+                      <button class="btn primary" type="submit">{{ ui_texts.buttons.update_description }}</button>
+                    </div>
+                  </form>
+                  <form method="post" action="{{ url_for('update_group', name=g.Name) }}" style="margin-bottom:8px;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label>{{ ui_texts.groups.fields.add_member }}</label>
+                    <input name="member_add" type="text" list="userlist" placeholder="{{ ui_texts.groups.placeholders.member }}" aria-describedby="group-member-hint-{{ loop.index0 }}" />
+                    <p class="form-hint" id="group-member-hint-{{ loop.index0 }}">{{ ui_texts.groups.help.members }}</p>
+                    <div style="margin-top:8px;">
+                      <button class="btn" type="submit">{{ ui_texts.buttons.add_member }}</button>
+                    </div>
+                  </form>
+                  <form method="post" action="{{ url_for('update_group', name=g.Name) }}" style="margin-bottom:8px;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label>{{ ui_texts.groups.fields.remove_member }}</label>
+                    <input name="member_remove" type="text" list="userlist" placeholder="{{ ui_texts.groups.placeholders.member }}" aria-describedby="group-member-hint-{{ loop.index0 }}" />
+                    <div style="margin-top:8px;">
+                      <button class="btn" type="submit">{{ ui_texts.buttons.remove_member }}</button>
+                    </div>
+                  </form>
+                </div>
+              </details>
+              <form class="inline" method="post" action="{{ url_for('delete_group', name=g.Name) }}" onsubmit="return confirm('{{ ui_texts.groups.actions.delete_confirm | replace('{name}', g.Name) }}');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn danger" type="submit">{{ ui_texts.buttons.delete }}</button>
+              </form>
+            </td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    {% else %}
+      <tr><td colspan="{{ 4 if is_admin else 3 }}">{{ ui_texts.groups.no_data }}</td></tr>
+    {% endif %}
+  </tbody>
+</table>
+</div>
+<div class="pagination-controls">
+  <div>
+    <button class="btn" type="submit" form="group-filter-form" name="page" value="{{ groups_pagination.previous_page if groups_pagination.has_previous else '' }}" {% if not groups_pagination.has_previous %}disabled{% endif %}>{{ ui_texts.pagination.previous }}</button>
+    <button class="btn" type="submit" form="group-filter-form" name="page" value="{{ groups_pagination.next_page if groups_pagination.has_next else '' }}" {% if not groups_pagination.has_next %}disabled{% endif %}>{{ ui_texts.pagination.next }}</button>
+  </div>
+</div>
+
+{% if is_admin %}
+  <datalist id="userlist">
+    {% if users %}
+      {% for u in users %}
+        <option value="{{ u.Name }}">{{ u.Email or '' }}</option>
+      {% endfor %}
+    {% endif %}
+  </datalist>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="toolbar">
+  <a class="btn" href="{{ url_for('index') }}">{{ ui_texts.buttons.back }}</a>
+</div>
+
+<h2>{{ ui_texts.logs.heading }}</h2>
+<form id="log-filter-form" method="get" action="{{ url_for('view_logs') }}"></form>
+<div class="table-filter-actions">
+  <button class="btn primary" type="submit" form="log-filter-form" name="page" value="1">{{ ui_texts.buttons.apply_filters }}</button>
+  <a class="btn" href="{{ url_for('view_logs') }}">{{ ui_texts.buttons.clear_filters }}</a>
+  <label class="per-page-select">
+    {{ ui_texts.pagination.per_page_label }}
+    <select form="log-filter-form" name="per_page">
+      {% for size in table_page_sizes %}
+        <option value="{{ size }}" {% if logs_pagination.per_page == size %}selected{% endif %}>{{ size }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</div>
+
+<div class="table-scroll">
+  <table>
+    <caption>{{ ui_texts.logs.heading }}</caption>
+    <thead>
+      <tr>
+        <th>
+          <details class="filter-popover" {% if filter_timestamp %}open{% endif %}>
+            <summary>{{ ui_texts.logs.table.timestamp }}</summary>
+            <div class="filter-content">
+              <input form="log-filter-form" name="timestamp" type="text" value="{{ filter_timestamp }}" placeholder="{{ ui_texts.logs.placeholders.timestamp }}" />
+            </div>
+          </details>
+        </th>
+        <th>
+          <details class="filter-popover" {% if filter_user %}open{% endif %}>
+            <summary>{{ ui_texts.logs.table.user }}</summary>
+            <div class="filter-content">
+              <input form="log-filter-form" name="user" type="text" value="{{ filter_user }}" placeholder="{{ ui_texts.logs.placeholders.user }}" />
+            </div>
+          </details>
+        </th>
+        <th>
+          <details class="filter-popover" {% if filter_action %}open{% endif %}>
+            <summary>{{ ui_texts.logs.table.action }}</summary>
+            <div class="filter-content">
+              <input form="log-filter-form" name="action" type="text" value="{{ filter_action }}" placeholder="{{ ui_texts.logs.placeholders.action }}" />
+            </div>
+          </details>
+        </th>
+        <th>
+          <details class="filter-popover" {% if filter_endpoint %}open{% endif %}>
+            <summary>{{ ui_texts.logs.table.endpoint }}</summary>
+            <div class="filter-content">
+              <input form="log-filter-form" name="endpoint" type="text" value="{{ filter_endpoint }}" placeholder="{{ ui_texts.logs.placeholders.endpoint }}" />
+            </div>
+          </details>
+        </th>
+        <th>
+          <details class="filter-popover" {% if filter_status or filter_success or filter_failure %}open{% endif %}>
+            <summary>{{ ui_texts.logs.table.status }}</summary>
+            <div class="filter-content">
+              <input form="log-filter-form" name="status" type="text" value="{{ filter_status }}" placeholder="{{ ui_texts.logs.placeholders.status }}" />
+              <div class="check-filters">
+                <label><input form="log-filter-form" name="success" type="checkbox" value="1" {% if filter_success %}checked{% endif %} /> {{ ui_texts.logs.table.success }}</label>
+                <label><input form="log-filter-form" name="failure" type="checkbox" value="1" {% if filter_failure %}checked{% endif %} /> {{ ui_texts.logs.table.failed }}</label>
+              </div>
+            </div>
+          </details>
+        </th>
+        <th>
+          <details class="filter-popover" {% if filter_payload %}open{% endif %}>
+            <summary>{{ ui_texts.logs.table.payload }}</summary>
+            <div class="filter-content">
+              <input form="log-filter-form" name="payload" type="text" value="{{ filter_payload }}" placeholder="{{ ui_texts.logs.placeholders.payload }}" />
+            </div>
+          </details>
+        </th>
+        <th>
+          <details class="filter-popover" {% if filter_details %}open{% endif %}>
+            <summary>{{ ui_texts.logs.table.details }}</summary>
+            <div class="filter-content">
+              <input form="log-filter-form" name="details" type="text" value="{{ filter_details }}" placeholder="{{ ui_texts.logs.placeholders.details }}" />
+            </div>
+          </details>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if entries %}
+        {% for entry in entries %}
+          <tr>
+            <td>{{ entry.timestamp or entry.get('time') or '' }}</td>
+            <td>{{ entry.who or entry.get('user') or '' }}</td>
+            <td>{{ entry.action or '' }}</td>
+            <td>{{ entry.endpoint or entry.path or '' }}</td>
+            <td>
+              {% if entry.success %}
+                <span style="color:#8fda8f;">{{ ui_texts.logs.table.success }}</span>
+              {% else %}
+                <span style="color:#ff8a8a;">{{ ui_texts.logs.table.failed }}</span>
+              {% endif %}
+              ({{ entry.status }})
+            </td>
+            <td><code>{{ entry.payload_sha256 or '' }}</code></td>
+            <td>
+              {% set detail = entry.copy() %}
+              {% for key in ['timestamp','who','action','endpoint','method','path','status','success','message','remote_addr','payload_sha256'] %}
+                {% set _discard = detail.pop(key, none) %}
+              {% endfor %}
+              {% if detail %}
+                <pre style="white-space:pre-wrap; font-size:12px;">{{ detail | tojson(indent=2) }}</pre>
+              {% else %}
+                {{ entry.message or '' }}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="7">{{ ui_texts.logs.table.empty }}</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+<div class="pagination-controls">
+  <div>
+    <button class="btn" type="submit" form="log-filter-form" name="page" value="{{ logs_pagination.previous_page if logs_pagination.has_previous else '' }}" {% if not logs_pagination.has_previous %}disabled{% endif %}>{{ ui_texts.pagination.previous }}</button>
+    <button class="btn" type="submit" form="log-filter-form" name="page" value="{{ logs_pagination.next_page if logs_pagination.has_next else '' }}" {% if not logs_pagination.has_next %}disabled{% endif %}>{{ ui_texts.pagination.next }}</button>
+  </div>
+</div>
+{% endblock %}
